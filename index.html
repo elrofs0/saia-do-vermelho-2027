@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Saia do Vermelho 2027 — Descubra qual dívida pagar primeiro</title>
+<meta name="description" content="Planilha + Plano de 30 Dias que organiza suas dívidas em 15 minutos, mostra a ordem certa de pagamento e a data estimada em que você sai do vermelho. R$ 37 com garantia de 7 dias.">
+<meta name="theme-color" content="#0A0F1C">
+<meta property="og:title" content="Qual dívida pagar primeiro? Saia do Vermelho 2027">
+<meta property="og:description" content="O método que organiza suas dívidas em 15 minutos. Planilha + Plano de 30 Dias + 3 bônus.">
+<meta property="og:image" content="https://elrofs0.github.io/saia-do-vermelho-2027/assets/og.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/vsl-poster.jpg">
+<style>
+:root{--bg:#0A0F1C;--bg2:#0D1117;--card:#111827;--line:#1E293B;--text:#fff;--muted:#CBD5E1;--dim:#64748B;--gold:#FACC15;--green:#10B981;--green-d:#047857;--danger:#F87171;--r:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-20% -20% auto;height:90vh;background:radial-gradient(ellipse at 30% 20%,rgba(16,185,129,.13),transparent 60%),radial-gradient(ellipse at 80% 10%,rgba(250,204,21,.07),transparent 55%);pointer-events:none;z-index:-1}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1040px;margin:auto;padding:0 20px}
+.narrow{max-width:760px}
+h1,h2,h3,.t{font-family:Montserrat,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,6.6vw,54px);font-weight:900}
+h2{font-size:clamp(26px,5vw,40px);font-weight:900;text-align:center;margin-bottom:12px}
+h3{font-size:21px;font-weight:800}
+.hl{color:var(--gold)} .gr{color:var(--green)}
+.lead{color:var(--muted);font-size:clamp(17px,2.4vw,20px);margin:16px auto 0;max-width:680px}
+.kicker{display:inline-flex;gap:8px;align-items:center;font:800 12px/1 Montserrat,sans-serif;letter-spacing:.14em;color:var(--bg);background:var(--gold);padding:8px 14px;border-radius:99px}
+section{padding:64px 0}
+.center{text-align:center}
+.sub{color:var(--muted);text-align:center;max-width:640px;margin:0 auto 36px}
+
+/* barra de aviso */
+.topbar{background:#0D1117;border-bottom:1px solid var(--line);color:var(--muted);font-size:13.5px;text-align:center;padding:9px 14px}
+.topbar b{color:var(--gold)}
+
+/* hero + player */
+.hero{padding:34px 0 20px;text-align:center}
+.hero h1{margin-top:16px}
+.player{position:relative;margin:28px auto 0;max-width:880px;border-radius:22px;padding:3px;background:linear-gradient(135deg,var(--gold),var(--green) 45%,#1E293B 75%);box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 80px rgba(16,185,129,.18)}
+.player-in{position:relative;border-radius:19px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.player video{width:100%;height:100%;display:block;object-fit:cover;cursor:pointer}
+.unmute{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,15,28,.35);border:0;cursor:pointer;padding:0;color:inherit}
+.unmute span{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--gold);color:#111;font:900 clamp(14px,2.6vw,20px)/1.1 Montserrat,sans-serif;padding:16px 26px;border-radius:16px;box-shadow:0 10px 0 #A16207,0 0 0 0 rgba(250,204,21,.6);animation:pulse 1.6s infinite}
+.unmute small{font:600 12px/1 Inter,sans-serif;opacity:.8}
+.unmute svg{width:34px;height:34px}
+.paused{position:absolute;inset:0;display:none;place-items:center;background:rgba(10,15,28,.5);pointer-events:none}
+.paused.on{display:grid}
+.paused i{width:84px;height:84px;border-radius:99px;background:rgba(16,185,129,.95);display:grid;place-items:center}
+.bar{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.12)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--green));transition:width .25s linear}
+.watch{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:14px;color:var(--dim);font-size:13.5px}
+
+/* smart delay */
+.reveal{display:none}
+.reveal.on{display:block;animation:rise .6s cubic-bezier(.2,.8,.2,1)}
+.cta-under{margin:26px auto 0;max-width:620px;text-align:center}
+
+/* botão */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:560px;text-decoration:none;background:linear-gradient(180deg,#34D399,var(--green));color:#03140D;font:900 clamp(16px,3.6vw,21px)/1.2 Montserrat,sans-serif;padding:20px 22px;border-radius:16px;box-shadow:0 8px 0 var(--green-d),0 0 40px rgba(16,185,129,.35);transition:transform .12s,box-shadow .12s;animation:pulseG 2s infinite;text-align:center}
+.btn:hover{transform:translateY(2px);box-shadow:0 6px 0 var(--green-d),0 0 50px rgba(16,185,129,.45)}
+.btn:active{transform:translateY(6px);box-shadow:0 2px 0 var(--green-d)}
+.btn:focus-visible,.unmute:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.secure{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px 16px;margin-top:16px;color:var(--muted);font-size:13.5px}
+.secure span{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg2)}
+.secure svg{width:16px;height:16px}
+
+/* cards */
+.card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.grid{display:grid;gap:16px}
+@media(min-width:760px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+.ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(250,204,21,.12);margin-bottom:14px}
+.ico svg{width:26px;height:26px;stroke:var(--gold)}
+.card p{color:var(--muted);margin:8px 0 0;font-size:16px}
+
+/* dor */
+.pains{display:grid;gap:12px;max-width:720px;margin:0 auto}
+.pains div{display:flex;gap:12px;align-items:flex-start;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--muted)}
+.pains b{color:var(--text)}
+.x{flex:0 0 22px;height:22px;border-radius:99px;background:rgba(248,113,113,.15);color:var(--danger);display:grid;place-items:center;font-weight:900;font-size:13px;margin-top:2px}
+
+/* mecanismo */
+.steps{counter-reset:s}
+.steps .card{position:relative;padding-top:34px}
+.steps .card::before{counter-increment:s;content:counter(s);position:absolute;top:-16px;left:22px;width:36px;height:36px;border-radius:99px;background:var(--gold);color:#111;font:900 18px/36px Montserrat;text-align:center}
+
+/* planilha */
+.shot{border-radius:20px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.5);background:var(--bg2)}
+.feat{display:flex;gap:14px;align-items:flex-start;margin-top:18px}
+.feat .dot{flex:0 0 30px;height:30px;border-radius:99px;background:rgba(16,185,129,.15);display:grid;place-items:center}
+.feat .dot svg{width:16px;height:16px;stroke:var(--green)}
+.feat p{margin:2px 0 0;color:var(--muted);font-size:15.5px}
+
+/* bônus */
+.bonus{border-color:rgba(250,204,21,.35)}
+.tag{display:inline-block;font:800 11px/1 Montserrat;letter-spacing:.12em;color:#111;background:var(--gold);padding:6px 10px;border-radius:99px;margin-bottom:12px}
+.val{margin-top:12px;font-size:14px;color:var(--dim)} .val s{color:var(--muted)}
+
+/* oferta */
+.offer{position:relative;border-radius:26px;padding:3px;background:linear-gradient(160deg,var(--green),#1E293B 40%,var(--gold));box-shadow:0 30px 100px rgba(0,0,0,.6)}
+.offer-in{border-radius:23px;background:linear-gradient(180deg,#0F172A,var(--bg));padding:28px 20px}
+@media(min-width:860px){.offer-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}.offer-in{padding:40px}}
+.stack{list-style:none;padding:0;margin:0}
+.stack li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line);color:var(--muted);font-size:15.5px}
+.stack li b{color:var(--text);white-space:nowrap;font-weight:600}
+.stack li.total{border:0;font-weight:700;color:var(--text)}
+.stack li.total s{color:var(--danger)}
+.price{text-align:center;margin:18px 0}
+.price .from{color:var(--muted);font-size:15px}
+.price .big{font:900 clamp(60px,14vw,84px)/1 Montserrat;color:var(--green);text-shadow:0 0 40px rgba(16,185,129,.35)}
+.price .pay{color:var(--muted);font-size:14px}
+.mock{filter:drop-shadow(0 30px 50px rgba(0,0,0,.55))}
+
+/* garantia */
+.guar{display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+@media(min-width:760px){.guar{flex-direction:row;text-align:left}}
+.seal{flex:0 0 150px;width:150px;height:150px;border-radius:99px;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#1F2937,var(--bg));border:5px solid var(--gold);box-shadow:0 0 50px rgba(250,204,21,.25);font:900 15px/1.05 Montserrat;color:var(--gold);text-align:center}
+.seal b{display:block;font-size:52px;color:#fff}
+
+/* faq */
+details{background:var(--bg2);border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:18px 52px 18px 18px;font-weight:700;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:99px;background:var(--line);display:grid;place-items:center;font:700 18px/26px Inter;text-align:center;color:var(--gold);transition:transform .2s}
+details[open] summary::after{content:"–"}
+details p{margin:0;padding:0 18px 18px;color:var(--muted)}
+
+/* sticky + whatsapp */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(10,15,28,.92);backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .35s}
+.sticky.on{transform:none}
+.sticky .btn{max-width:none;padding:15px;font-size:16px;animation:none}
+@media(min-width:860px){.sticky{display:none}}
+.wa{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:10px;text-decoration:none}
+.wa .bubble{background:#fff;color:#111;font:600 13.5px/1.3 Inter;padding:10px 12px;border-radius:12px 12px 2px 12px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:190px;opacity:0;transform:translateY(6px);transition:.3s;pointer-events:none}
+.wa.hint .bubble{opacity:1;transform:none}
+.wa .ic{width:58px;height:58px;border-radius:99px;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.45)}
+.wa .ic svg{width:32px;height:32px;fill:#fff}
+body.has-sticky .wa{bottom:92px}
+@media(min-width:860px){body.has-sticky .wa{bottom:16px}}
+
+footer{border-top:1px solid var(--line);padding:36px 0 120px;color:var(--dim);font-size:13px;text-align:center}
+footer p{max-width:720px;margin:8px auto}
+
+@keyframes pulse{0%{box-shadow:0 10px 0 #A16207,0 0 0 0 rgba(250,204,21,.55)}70%{box-shadow:0 10px 0 #A16207,0 0 0 18px rgba(250,204,21,0)}100%{box-shadow:0 10px 0 #A16207,0 0 0 0 rgba(250,204,21,0)}}
+@keyframes pulseG{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-pix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5 21.5 12 12 21.5 2.5 12z"/><path d="M7.5 12 12 7.5 16.5 12 12 16.5z"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-roll" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4a1 1 0 0 1 1-1h12l-2 4 2 4H5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-cut" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></symbol>
+</svg>
+
+<div class="topbar">Planejamento 2027 · <b>Assista antes de janeiro chegar</b> com IPTU, IPVA e a fatura do Natal</div>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <span class="kicker">MÉTODO BOLA DE NEVE REVERSA</span>
+    <h1>Descubra em 15 minutos <span class="hl">qual dívida pagar primeiro</span> e o mês em que você sai do vermelho</h1>
+    <p class="lead">Assista ao vídeo abaixo. Ele mostra por que pagar um pouco de cada conta não funciona, e o plano simples que inverte o jogo.</p>
+
+    <div class="player" id="player">
+      <div class="player-in">
+        <video id="vsl" playsinline muted autoplay preload="auto" poster="assets/vsl-poster.jpg" aria-label="Vídeo de apresentação do Kit Saia do Vermelho 2027">
+          <source src="assets/vsl-720.mp4" type="video/mp4">
+        </video>
+        <button class="unmute" id="unmute" type="button" aria-label="Ativar o som e assistir do início">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>CLIQUE PARA ATIVAR O SOM<small>seu vídeo já começou</small></span>
+        </button>
+        <div class="paused" id="paused" aria-hidden="true"><i><svg width="34" height="34" viewBox="0 0 24 24" fill="#03140D"><path d="M8 5v14l11-7z"/></svg></i></div>
+        <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+      </div>
+    </div>
+    <div class="watch"><span>🔒 Conteúdo exclusivo</span><span>⏱ 6 minutos</span><span>🎧 Ative o som</span></div>
+
+    <div class="cta-under reveal" id="ctaUnder">
+      <a class="btn" href="https://pay.kiwify.com.br/RuNuKEL" data-cta>QUERO QUITAR MINHAS DÍVIDAS EM 2027 — R$ 37</a>
+      <div class="secure">
+        <span><svg><use href="#i-lock"/></svg>Compra segura Kiwify</span>
+        <span><svg><use href="#i-pix"/></svg>Pix</span>
+        <span><svg><use href="#i-card"/></svg>Cartão</span>
+        <span><svg><use href="#i-bolt"/></svg>Acesso imediato</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Se isso parece <span class="hl">familiar</span>…</h2>
+    <p class="sub">Você não está sozinho: a Serasa registrou 84,6 milhões de brasileiros com conta em atraso em outubro de 2026, um recorde.</p>
+    <div class="pains">
+      <div><span class="x">✕</span><span><b>Paga um pouco de cada conta</b> e mesmo assim o total não diminui.</span></div>
+      <div><span class="x">✕</span><span><b>Cai no mínimo do cartão</b> todo mês e os juros comem o resto.</span></div>
+      <div><span class="x">✕</span><span><b>Nem sabe ao certo quanto deve</b>, e abrir o app do banco dá aperto no estômago.</span></div>
+      <div><span class="x">✕</span><span><b>Já tentou planilha</b>, mas ela só registrava gasto e não dizia o que fazer.</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>O <span class="hl">Método Bola de Neve Reversa</span></h2>
+    <p class="sub">A dívida hoje é uma bola de neve rolando contra você. O método faz ela rolar a seu favor.</p>
+    <div class="grid g3 steps">
+      <div class="card"><div class="ico"><svg><use href="#i-target"/></svg></div><h3>Escolha 1 alvo</h3><p>A planilha define a dívida nº 1. Ela recebe todo o dinheiro extra; as outras, só o mínimo.</p></div>
+      <div class="card"><div class="ico"><svg><use href="#i-roll"/></svg></div><h3>Role o pagamento</h3><p>Zerou? O valor que ia pra ela rola pra próxima, que cai mais rápido. E a seguinte, mais rápido ainda.</p></div>
+      <div class="card"><div class="ico"><svg><use href="#i-flag"/></svg></div><h3>Veja a data final</h3><p>A aba "Quando Fico Livre" calcula o mês estimado em que tudo zera. Pela primeira vez, um fim à vista.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Por dentro da <span class="gr">planilha</span></h2>
+    <p class="sub">Funciona no Excel e no Google Sheets (grátis, até no celular). Você só preenche; ela calcula.</p>
+    <div class="grid g2" style="align-items:center">
+      <img class="shot" src="assets/planilha.webp" width="1400" height="760" loading="lazy" alt="Planilha Saia do Vermelho 2027 mostrando dívidas com saldo, juros e ordem de ataque">
+      <div>
+        <div class="feat"><span class="dot"><svg><use href="#i-check"/></svg></span><div><b>Ordem de Ataque automática</b><p>Escolha Avalanche (menos juros) ou Bola de Neve (vitórias rápidas) e veja a dívida nº 1, 2, 3…</p></div></div>
+        <div class="feat"><span class="dot"><svg><use href="#i-check"/></svg></span><div><b>Orçamento que mostra a sobra</b><p>Renda, gastos e parcelas mínimas: ela diz exatamente quanto sobra pra atacar a dívida nº 1.</p></div></div>
+        <div class="feat"><span class="dot"><svg><use href="#i-check"/></svg></span><div><b>"Quando Fico Livre?"</b><p>Coloque o valor extra mensal e veja o mês estimado em que você zera tudo.</p></div></div>
+        <div class="feat"><span class="dot"><svg><use href="#i-check"/></svg></span><div><b>Guia Plano de 30 Dias (PDF)</b><p>Uma ação por dia: encarar, estancar, negociar e blindar 2027.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>+ 3 bônus <span class="hl">exclusivos</span></h2>
+    <p class="sub">Para acelerar a saída do vermelho desde a primeira semana.</p>
+    <div class="grid g3">
+      <div class="card bonus"><span class="tag">BÔNUS 1</span><div class="ico"><svg><use href="#i-chat"/></svg></div><h3>7 Scripts de Renegociação</h3><p>O texto exato pra pedir desconto à vista, parcela menor ou saída do rotativo. Copiar e colar.</p><div class="val">Valor: <s>R$ 47</s> · <b class="gr">grátis</b></div></div>
+      <div class="card bonus"><span class="tag">BÔNUS 2</span><div class="ico"><svg><use href="#i-cal"/></svg></div><h3>Planner 13º Inteligente</h3><p>Como dividir qualquer dinheiro extra contra a dívida mais cara e ainda passar por janeiro.</p><div class="val">Valor: <s>R$ 27</s> · <b class="gr">grátis</b></div></div>
+      <div class="card bonus"><span class="tag">BÔNUS 3</span><div class="ico"><svg><use href="#i-cut"/></svg></div><h3>52 Cortes Sem Sofrimento</h3><p>Cortes testados em casa, mercado, transporte e banco, sem parar de viver.</p><div class="val">Valor: <s>R$ 19</s> · <b class="gr">grátis</b></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="oferta">
+  <div class="wrap">
+    <div class="offer"><div class="offer-in"><div class="offer-grid">
+      <div>
+        <img class="mock" src="assets/kit-mockup.webp" width="1200" height="827" loading="lazy" alt="Kit Saia do Vermelho 2027: planilha no notebook e guia Plano de 30 Dias no celular">
+      </div>
+      <div>
+        <h2 style="text-align:left;font-size:clamp(24px,4vw,32px)">Kit Saia do Vermelho <span class="hl">2027</span></h2>
+        <ul class="stack">
+          <li><span>Planilha + Guia Plano de 30 Dias</span><b>R$ 97</b></li>
+          <li><span>Bônus 1 · 7 Scripts de Renegociação</span><b>R$ 47</b></li>
+          <li><span>Bônus 2 · Planner 13º Inteligente</span><b>R$ 27</b></li>
+          <li><span>Bônus 3 · 52 Cortes Sem Sofrimento</span><b>R$ 19</b></li>
+          <li class="total"><span>Valor total</span><s>R$ 190</s></li>
+        </ul>
+        <div class="price">
+          <div class="from">hoje, tudo por</div>
+          <div class="big">R$ 37</div>
+          <div class="pay">à vista no Pix ou parcelado no cartão</div>
+        </div>
+        <a class="btn" href="https://pay.kiwify.com.br/RuNuKEL" data-cta>QUERO QUITAR MINHAS DÍVIDAS EM 2027 — R$ 37</a>
+        <div class="secure">
+          <span><svg><use href="#i-lock"/></svg>Kiwify</span>
+          <span><svg><use href="#i-pix"/></svg>Pix</span>
+          <span><svg><use href="#i-card"/></svg>Cartão</span>
+        </div>
+      </div>
+    </div></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <div class="card guar">
+      <div class="seal"><div>GARANTIA<b>7</b>DIAS</div></div>
+      <div>
+        <h3 style="font-size:24px">Garantia Blindada: o risco é todo nosso</h3>
+        <p>Abra a planilha, leia o guia, teste os scripts. Se em até 7 dias achar que não valeu, peça o reembolso direto na Kiwify, com um clique e sem precisar explicar nada.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Perguntas frequentes</h2>
+    <details><summary>Preciso saber Excel?</summary><p>Não. Você digita o nome da dívida, o valor, a parcela mínima e os juros. O resto é automático. Funciona no Google Sheets, que é grátis e roda no celular.</p></details>
+    <details><summary>Vocês negociam minha dívida ou limpam meu nome?</summary><p>Não. O kit é um material educativo: te dá o plano e os scripts prontos para <b>você</b> negociar direto com o credor (no Serasa Limpa Nome, por exemplo). Não prometemos quitação nem retirada de restrição.</p></details>
+    <details><summary>Como recebo o acesso?</summary><p>Logo após a confirmação do pagamento, o acesso chega no seu e-mail. No Pix, é na hora.</p></details>
+    <details><summary>Serve se eu tiver muitas dívidas?</summary><p>Sim, a planilha comporta até 20 dívidas. Quanto mais bagunçado está, mais ela ajuda a enxergar a ordem certa.</p></details>
+    <details><summary>Como funciona a garantia?</summary><p>São 7 dias de garantia incondicional. Se não gostar, é só pedir o reembolso pela Kiwify, sem perguntas.</p></details>
+    <details><summary>Ficou com outra dúvida?</summary><p>Fale com a gente no WhatsApp pelo botão verde no canto da tela. A resposta é na hora.</p></details>
+    <div class="center" style="margin-top:28px"><a class="btn" href="https://pay.kiwify.com.br/RuNuKEL" data-cta>QUERO MEU PLANO POR R$ 37</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Kit Saia do Vermelho 2027</b> · Material educativo de organização financeira.</p>
+    <p>Não é consultoria financeira, não oferece crédito e não garante resultados financeiros. Os resultados dependem da aplicação de cada pessoa. Dados de inadimplência: Serasa, 2026.</p>
+    <p>Este site não é afiliado ao Facebook, Instagram ou Meta.</p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky"><a class="btn" href="https://pay.kiwify.com.br/RuNuKEL" data-cta>QUERO MEU PLANO — R$ 37</a></div>
+
+<a class="wa" id="wa" href="https://wa.me/555591448288?text=Oi!%20Quero%20saber%20do%20Kit%20Saia%20do%20Vermelho%202027" target="_blank" rel="noopener" aria-label="Tirar dúvidas no WhatsApp">
+  <span class="bubble">Ficou com dúvida? Fala com a gente 😊</span>
+  <span class="ic"><svg viewBox="0 0 24 24"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5.1 5.2-1.4A9.9 9.9 0 1 0 12.04 2zm5.8 14.1c-.25.7-1.45 1.33-2 1.4-.52.08-1.17.11-1.89-.12a17 17 0 0 1-1.71-.63 13.4 13.4 0 0 1-5.13-4.53c-.4-.53-1.33-1.77-1.33-3.38s.84-2.4 1.14-2.72a1.2 1.2 0 0 1 .87-.41h.63c.2 0 .47-.07.73.56l1 2.4c.08.17.13.36.02.58-.11.21-.17.35-.33.53l-.5.58c-.16.17-.33.35-.14.68.19.33.85 1.4 1.83 2.27 1.26 1.12 2.32 1.47 2.65 1.63.33.17.52.14.72-.08.2-.22.83-.97 1.05-1.3.22-.33.44-.28.74-.17.3.11 1.92.9 2.25 1.07.33.17.55.25.63.39.08.14.08.8-.17 1.5z"/></svg></span>
+</a>
+
+<script>
+(() => {
+  const PITCH = 311; // segundos: momento do vídeo em que a oferta é apresentada
+  const v = document.getElementById('vsl');
+  const unmute = document.getElementById('unmute');
+  const paused = document.getElementById('paused');
+  const prog = document.getElementById('prog');
+  const reveals = [document.getElementById('ctaUnder')];
+  const sticky = document.getElementById('sticky');
+  const KEY = 'sdv27_offer';
+  let maxT = 0, started = false;
+
+  const showOffer = () => {
+    reveals.forEach((el) => el.classList.add('on'));
+    sticky.classList.add('on');
+    document.body.classList.add('has-sticky');
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+  };
+  try { if (localStorage.getItem(KEY)) showOffer(); } catch (e) {}
+
+  unmute.addEventListener('click', () => {
+    started = true;
+    v.currentTime = 0; maxT = 0;
+    v.muted = false;
+    v.play();
+    unmute.remove();
+  });
+  v.addEventListener('click', () => {
+    if (!started) return unmute.click();
+    v.paused ? v.play() : v.pause();
+  });
+  v.addEventListener('play', () => paused.classList.remove('on'));
+  v.addEventListener('pause', () => { if (started && !v.ended) paused.classList.add('on'); });
+  v.addEventListener('timeupdate', () => {
+    // bloqueia avanço: não deixa pular para frente do ponto já assistido
+    if (v.currentTime > maxT + 1.5) v.currentTime = maxT;
+    maxT = Math.max(maxT, v.currentTime);
+    if (v.duration) prog.style.width = (v.currentTime / v.duration) * 100 + '%';
+    if (started && v.currentTime >= PITCH) showOffer();
+  });
+  v.addEventListener('ended', showOffer);
+  v.disablePictureInPicture = true;
+  v.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  // a oferta completa (seção #oferta) já está na página; se o visitante rolar até ela, libera o botão fixo
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { sticky.classList.add('on'); document.body.classList.add('has-sticky'); } }));
+  io.observe(document.getElementById('oferta'));
+
+  // balão do WhatsApp aparece uma vez depois de 25s
+  setTimeout(() => { const wa = document.getElementById('wa'); wa.classList.add('hint'); setTimeout(() => wa.classList.remove('hint'), 7000); }, 25000);
+})();
+</script>
+</body>
+</html>
