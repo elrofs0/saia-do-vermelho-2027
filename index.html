@@ -351,8 +351,7 @@ footer p{max-width:720px;margin:8px auto}
     started = true;
     v.currentTime = 0; maxT = 0;
     v.muted = false;
-    v.play();
-    unmute.remove();
+    v.play().then(() => unmute.remove()).catch(() => { v.muted = true; v.play(); started = false; });
   });
   v.addEventListener('click', () => {
     if (!started) return unmute.click();
@@ -362,7 +361,7 @@ footer p{max-width:720px;margin:8px auto}
   v.addEventListener('pause', () => { if (started && !v.ended) paused.classList.add('on'); });
   v.addEventListener('timeupdate', () => {
     // bloqueia avanço: não deixa pular para frente do ponto já assistido
-    if (v.currentTime > maxT + 1.5) v.currentTime = maxT;
+    if (v.currentTime > maxT + 1.5 * Math.max(1, v.playbackRate)) v.currentTime = maxT;
     maxT = Math.max(maxT, v.currentTime);
     if (v.duration) prog.style.width = (v.currentTime / v.duration) * 100 + '%';
     if (started && v.currentTime >= PITCH) showOffer();
