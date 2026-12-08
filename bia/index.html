@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bia — sua assistente financeira no WhatsApp por R$ 9,90/mês</title>
+<meta name="description" content="Tire suas dúvidas de dinheiro com a Bia, assistente financeira com IA, direto no WhatsApp. 3 dúvidas grátis. Depois, R$ 9,90 por mês, cancela quando quiser.">
+<meta name="theme-color" content="#0A0F1C">
+<meta property="og:title" content="Bia: sua assistente financeira no WhatsApp">
+<meta property="og:description" content="Dívida, salário, reserva, investimentos: pergunte pra Bia. 3 dúvidas grátis, depois R$ 9,90/mês.">
+<meta property="og:image" content="https://elrofs0.github.io/saia-do-vermelho-2027/assets/og.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0F1C;--card:#111827;--line:#1E293B;--text:#fff;--muted:#CBD5E1;--dim:#64748B;--gold:#FACC15;--green:#10B981;--green-d:#047857;--r:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-20% -20% auto;height:90vh;background:radial-gradient(ellipse at 30% 20%,rgba(16,185,129,.14),transparent 60%),radial-gradient(ellipse at 80% 10%,rgba(250,204,21,.08),transparent 55%);pointer-events:none;z-index:-1}
+a{color:inherit}
+.wrap{max-width:1040px;margin:auto;padding:0 20px}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,6.6vw,56px);font-weight:900}
+h2{font-size:clamp(26px,5vw,40px);font-weight:900;text-align:center;margin-bottom:12px}
+h3{font-size:20px;font-weight:800}
+.hl{color:var(--gold)} .gr{color:var(--green)}
+.lead{color:var(--muted);font-size:clamp(17px,2.4vw,20px);margin:16px 0 0;max-width:560px}
+.kicker{display:inline-flex;gap:8px;align-items:center;font:800 12px/1 Montserrat,sans-serif;letter-spacing:.14em;color:var(--bg);background:var(--gold);padding:8px 14px;border-radius:99px}
+section{padding:60px 0}
+.sub{color:var(--muted);text-align:center;max-width:640px;margin:0 auto 36px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font:900 clamp(16px,2.6vw,19px)/1.1 Montserrat,sans-serif;color:#04120C;background:linear-gradient(180deg,#34D399,var(--green));padding:19px 28px;border-radius:16px;box-shadow:0 8px 0 var(--green-d),0 0 40px rgba(16,185,129,.35);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:24px;height:24px;fill:#04120C}
+.btn.alt{background:transparent;color:var(--text);border:2px solid var(--line);box-shadow:none}
+.cta-note{color:var(--dim);font-size:14px;margin-top:14px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:44px 0 30px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+@media(max-width:820px){.hero{grid-template-columns:1fr;text-align:center}.hero .lead{margin:16px auto 0}.hero .ctas{justify-content:center}}
+/* celular com conversa */
+.phone{width:min(360px,100%);margin:auto;border-radius:36px;padding:10px;background:linear-gradient(135deg,var(--gold),var(--green) 45%,#1E293B 75%);box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 80px rgba(16,185,129,.18)}
+.screen{border-radius:28px;overflow:hidden;background:#0B141A}
+.top{background:#1F2C34;display:flex;gap:12px;align-items:center;padding:14px 16px}
+.av{width:42px;height:42px;border-radius:99px;background:radial-gradient(circle at 35% 30%,#34D399,var(--green) 45%,#064E3B);display:grid;place-items:center;font:900 15px Montserrat;color:#04120C}
+.top b{display:block;font-size:15px}.top small{color:var(--green);font-size:12.5px}
+.msgs{padding:16px 12px 20px;display:flex;flex-direction:column;gap:10px;min-height:440px;justify-content:flex-end}
+.m{max-width:84%;padding:9px 12px;border-radius:12px;font-size:14.5px;line-height:1.4;opacity:0;transform:translateY(8px);animation:in .5s forwards}
+.m.me{align-self:flex-end;background:#005C4B}.m.bia{align-self:flex-start;background:#1F2C34}
+.m:nth-child(1){animation-delay:.3s}.m:nth-child(2){animation-delay:1.3s}.m:nth-child(3){animation-delay:2.6s}.m:nth-child(4){animation-delay:3.6s}
+@keyframes in{to{opacity:1;transform:none}}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:820px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.card .ic{font-size:30px}.card p{color:var(--muted);margin:8px 0 0;font-size:15.5px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:20px;width:32px;height:32px;border-radius:99px;background:var(--gold);color:var(--bg);font:900 16px/32px Montserrat;text-align:center}
+.step p{color:var(--muted);margin:8px 0 0;font-size:15.5px}
+/* preço */
+.price{max-width:520px;margin:auto;text-align:center;background:var(--card);border-radius:24px;padding:34px 26px;border:2px solid var(--green);box-shadow:0 0 70px rgba(16,185,129,.18)}
+.price .v{font:900 clamp(56px,12vw,80px)/1 Montserrat;color:var(--green);margin:10px 0 4px}
+.price .v small{font-size:.32em;color:var(--muted);font-weight:700}
+.price ul{list-style:none;padding:0;margin:22px 0 26px;text-align:left;display:grid;gap:10px}
+.price li{display:flex;gap:10px;color:var(--muted)}.price li::before{content:"✓";color:var(--green);font-weight:900}
+.cmp{color:var(--dim);font-size:14px;margin-top:6px}
+/* faq */
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:10px auto;max-width:760px}
+summary{font-weight:700;cursor:pointer}details p{color:var(--muted);margin:10px 0 0}
+footer{border-top:1px solid var(--line);padding:36px 0 110px;color:var(--dim);font-size:13px;text-align:center}
+footer p{max-width:720px;margin:8px auto}
+.sticky{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(10,15,28,.92);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:9}
+.sticky .btn{width:min(520px,100%);padding:16px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <span class="kicker">🤖 ASSISTENTE COM IA · NO SEU WHATSAPP</span>
+      <h1 style="margin-top:18px">Dúvida com dinheiro? <span class="hl">Pergunta pra Bia.</span></h1>
+      <p class="lead">Dívida, salário que não dura, reserva, primeiro investimento, contrato do banco... A Bia responde na hora, em português simples, direto no WhatsApp. <b style="color:#fff">As 3 primeiras dúvidas são grátis.</b></p>
+      <div class="ctas">
+        <a class="btn" href="https://wa.me/555591448288?text=Oi%20Bia!%20Quero%20tirar%20uma%20d%C3%BAvida%20sobre%20dinheiro" target="_blank" rel="noopener" data-cta>
+          <svg viewBox="0 0 24 24"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5.1 5.2-1.4A9.9 9.9 0 1 0 12.04 2z"/></svg>TESTAR GRÁTIS NO WHATSAPP</a>
+      </div>
+      <p class="cta-note">Sem cadastro. Depois, se quiser continuar: R$ 9,90 por mês, cancela quando quiser.</p>
+    </div>
+    <div class="phone"><div class="screen">
+      <div class="top"><div class="av">BIA</div><div><b>Bia · assistente financeira</b><small>online</small></div></div>
+      <div class="msgs">
+        <div class="m me">Bia, recebo R$ 2.500 e nunca sobra nada. Por onde começo?</div>
+        <div class="m bia">Bora resolver 😊 Me diz seus 3 maiores gastos do mês? Em 5 minutos eu te mostro pra onde o dinheiro tá indo e quanto dá pra guardar.</div>
+        <div class="m me">Vale a pena deixar na poupança?</div>
+        <div class="m bia">Hoje, em geral, uma aplicação segura de resgate na hora (tipo Tesouro Selic) rende mais. Te explico a conta em R$ 👇</div>
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>O que você pode perguntar pra <span class="gr">Bia</span></h2>
+    <p class="sub">Uma amiga que entende de dinheiro, disponível 24 horas.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">💳</div><h3>Dívidas e cartão</h3><p>Qual pagar primeiro, como sair do rotativo e a mensagem pronta pra pedir desconto.</p></div>
+      <div class="card"><div class="ic">📸</div><h3>Foto do contrato ou fatura</h3><p>Manda a foto: ela lê, faz a conta dos juros e diz se está caro ou se tem cobrança indevida.</p></div>
+      <div class="card"><div class="ic">🧾</div><h3>Organizar o mês</h3><p>Manda os gastos (até foto da nota) e ela monta seu orçamento e diz quanto sobra.</p></div>
+      <div class="card"><div class="ic">🐷</div><h3>Reserva de emergência</h3><p>Quanto guardar, onde deixar e um plano mês a mês pra chegar lá.</p></div>
+      <div class="card"><div class="ic">📈</div><h3>Primeiros investimentos</h3><p>CDI, Selic, CDB, Tesouro e juros compostos explicados com a conta em reais.</p></div>
+      <div class="card"><div class="ic">🛑</div><h3>Nome sujo e golpes</h3><p>Como consultar de graça, negociar e não cair em "limpa nome" falso.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Como funciona</h2>
+    <div class="steps" style="margin-top:34px">
+      <div class="step"><h3>Chama no WhatsApp</h3><p>Toca no botão e manda sua dúvida. Sem app, sem cadastro.</p></div>
+      <div class="step"><h3>3 dúvidas grátis</h3><p>Testa à vontade. Viu que ajuda? Aí você decide.</p></div>
+      <div class="step"><h3>Sem limite por R$ 9,90</h3><p>Assina e fala com a Bia todo dia, quantas vezes quiser. Cancela quando quiser.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="preco">
+  <div class="wrap">
+    <div class="price">
+      <span class="kicker">BIA SEM LIMITE</span>
+      <div class="v">R$ 9,90<small> /mês</small></div>
+      <p class="cmp">Menos que um lanche. Menos que 1 dia de juros do cartão.</p>
+      <ul>
+        <li>Dúvidas sem limite, 24 horas, no WhatsApp</li>
+        <li>Análise de contrato, fatura e proposta por foto</li>
+        <li>Orçamento do mês e planilha montada pra você</li>
+        <li>Plano de reserva e primeiros investimentos</li>
+        <li>Cancela quando quiser, direto na Kiwify</li>
+      </ul>
+      <a class="btn" style="width:100%" href="https://pay.kiwify.com.br/DGdayoa" data-cta>ASSINAR POR R$ 9,90/MÊS</a>
+      <p class="cta-note">Pagamento seguro pela Kiwify · Cartão ou Pix</p>
+      <p class="cta-note"><a href="https://wa.me/555591448288?text=Oi%20Bia!%20Quero%20tirar%20uma%20d%C3%BAvida%20sobre%20dinheiro" target="_blank" rel="noopener">Prefere testar antes? 3 dúvidas grátis no WhatsApp →</a></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Perguntas frequentes</h2>
+    <details><summary>A Bia é uma pessoa?</summary><p>Não. A Bia é uma assistente virtual com inteligência artificial, treinada para educação financeira. Se precisar, ela chama alguém da equipe.</p></details>
+    <details><summary>Preciso pagar pra testar?</summary><p>Não. As 3 primeiras dúvidas são grátis. Só assina se gostar.</p></details>
+    <details><summary>Como cancelo?</summary><p>Quando quiser, sem multa, pela área do cliente da Kiwify (o link chega no seu e-mail).</p></details>
+    <details><summary>Ela me diz em qual ação ou fundo investir?</summary><p>Não. A Bia explica como cada tipo de investimento funciona e faz as contas com você, mas não indica ativo específico. É educação financeira.</p></details>
+    <details><summary>Meus dados ficam seguros?</summary><p>A conversa é só entre você e a Bia. Ela nunca pede senha, dados do cartão ou código do banco.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Bia · assistente financeira com IA</b> · Conteúdo educativo de organização financeira.</p>
+    <p>Não é consultoria de valores mobiliários, não oferece crédito e não garante resultados. Não indicamos ativos específicos.</p>
+    <p>Este site não é afiliado ao Facebook, Instagram ou Meta.</p>
+  </div>
+</footer>
+
+<div class="sticky"><a class="btn" href="https://wa.me/555591448288?text=Oi%20Bia!%20Quero%20tirar%20uma%20d%C3%BAvida%20sobre%20dinheiro" target="_blank" rel="noopener" data-cta>
+  <svg viewBox="0 0 24 24"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5.1 5.2-1.4A9.9 9.9 0 1 0 12.04 2z"/></svg>3 DÚVIDAS GRÁTIS NO WHATSAPP</a></div>
+
+</body>
+</html>
